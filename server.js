@@ -3,7 +3,8 @@ const fs = require('fs').promises;
 const path = require('path');
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
+const host = '0.0.0.0';
 
 // Middleware
 app.use(express.json());
@@ -56,6 +57,6 @@ app.get('/load-data', async (req, res) => {
 });
 
 // Start server
-app.listen(port, () => {
-    console.log(`Server running at http://localhost:${port}`);
+app.listen(port, host, () => {
+    console.log(`Server running at http://localhost:${port} and on local network`);
 }); 
